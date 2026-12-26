@@ -10,25 +10,25 @@ This is a **frontend demonstration**.
 
 - **Data stays in one browser.** Everything is saved in that browser's `localStorage`. Another computer, another browser or a private window sees different data. Clearing the browser's site data deletes it.
 - **It is not multi-user.** Two people cannot work on the same stock.
-- **Sign-in is not security.** The accounts are written in `static/js/core/config.js`, where anyone can read them, and the check runs in the browser. It shows how signing in will look; it protects nothing.
+- **Signing in is not security.** Sign in and Sign up both run in the browser. A new account exists only in the browser where it was created, and anyone using that browser can read or change the data with its developer tools. Passwords are stored as salted hashes, not as readable text, but only a server can really protect an account.
 - **Do not use it for real business records** until it has a backend with a database, real accounts and backups.
 
-## Demo accounts
+## Accounts
 
-| Account | Username | Password |
-| --- | --- | --- |
-| Store Manager | `manager` | `manager123` |
-| Stock Clerk | `clerk` | `clerk123` |
+**Sign up** creates an account from a name, an email address and a password, and opens the dashboard. After that, the email address and password work on the sign-in page of the same browser. There is no way to recover a forgotten password in this version.
 
-Both accounts can do the same things. The name is recorded on each stock movement.
+There are no built-in accounts, so the first step in a new browser is always **Sign up**.
 
-The first visit loads demonstration data for a fictional hardware shop. The account menu, top right, can restore that data or start an empty inventory.
+All accounts belong to the same shop: they see the same stock and can do the same things. The name of the person is recorded on each stock movement.
+
+The first visit loads sample data for a fictional hardware shop. The account menu, top right, can restore that data or start an empty inventory.
 
 ## Pages
 
 | Page | File | Purpose |
 | --- | --- | --- |
-| Login | `index.html` | Demonstration sign-in |
+| Login | `index.html` | Sign in with an email address and password |
+| Sign Up | `signup.html` | Create an account in this browser |
 | Dashboard | `dashboard.html` | What needs attention, latest movements, last 7 days |
 | Products | `products.html` | Search, filter, sort and export the product list |
 | Add/Edit Product | `product-form.html` | Add a product, or edit one with `?id=` |
@@ -101,7 +101,7 @@ git push
 
 Netlify gives the site an address ending in `.netlify.app` and publishes again after every push to `main`.
 
-A published site is public. Visitors can sign in with the demo accounts, but each one works on a separate copy of the data in their own browser.
+A published site is public. Anyone who opens it can sign up, and each person works on a separate copy of the data in their own browser.
 
 ## Publish it on GitHub Pages
 
@@ -131,12 +131,12 @@ static/
     print.css                     Printed version
   js/
     core/                         Configuration, safe HTML, formatting, storage, start-up
-    data/seed.js                  Demonstration data
+    data/seed.js                  Sample data
     services/                     Business logic, the only layer that knows where data lives
     components/                   Parts shared by several pages
     pages/                        One script per page
   fonts/                          Source Sans 3 and its license
-  img/                            Browser tab icon
+  img/                            Browser tab icon, and the picture on the sign-in pages
 ```
 
 ## Change the basics
@@ -144,7 +144,6 @@ static/
 These are all in `static/js/core/config.js`:
 
 - shop name, currency and number format
-- demo accounts
 - units, and how many decimal places each allows
 - reasons for stock in and stock out
 - products per page

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign up · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <script src="static/js/core/config.js" defer></script>
+  <script src="static/js/core/dom.js" defer></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/auth.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/pages/login.js" defer></script>
+</head>
+<body>
+  <div class="auth">
+    <aside class="auth-side">
+      <div class="auth-brand">
+        <img src="static/img/favicon.svg" width="34" height="34" alt="" />
+        <span>InventoryMS</span>
+      </div>
+      <div class="auth-pitch">
+        <p class="auth-headline">Know what is in stock, what is running low and what to order.</p>
+        <p>Deliveries, sales, reordering and reports for your shop, in one place.</p>
+      </div>
+      <img class="auth-preview" src="static/img/products-preview.webp" width="1000" height="640" alt="The product list, showing quantity on hand, reorder level and stock status" />
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-box">
+        <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+        <h1>Sign up</h1>
+        <p class="auth-intro">Already have an account? <a href="index.html" id="auth-switch">Sign in</a></p>
+
+        <form id="auth-form" data-mode="signup" novalidate>
+          <div data-form-alert></div>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" class="input" id="name" name="name" maxlength="60" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" class="input" id="email" name="email" maxlength="120" autocomplete="email" autocapitalize="none" spellcheck="false" />
+          </div>
+          <div class="auth-pair">
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="password">
+                <input type="password" class="input" id="password" name="password" autocomplete="new-password" data-password />
+                <button type="button" class="link" id="toggle-password" aria-label="Show password">Show</button>
+              </div>
+              <p class="hint">At least 8 characters.</p>
+            </div>
+            <div class="field">
+              <label for="password_confirm">Confirm password</label>
+              <div class="password">
+                <input type="password" class="input" id="password_confirm" name="password_confirm" autocomplete="new-password" data-password />
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="button button-primary">Sign up</button>
+        </form>
+
+        <p class="auth-note">Your account is saved in this browser only and will not work on another device. Choose a password you do not use anywhere else.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

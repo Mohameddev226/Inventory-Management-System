@@ -1,5 +1,5 @@
 /*
- * DEMONSTRATION DATA for a fictional hardware and building supplies shop.
+ * SAMPLE DATA for a fictional hardware and building supplies shop.
  *
  * Suppliers, prices and documents are invented. Nine weeks of history are built
  * backwards from today, so the dashboard and reports always have recent figures.
@@ -107,7 +107,7 @@
     return digits + ((10 - (total % 10)) % 10);
   }
 
-  IMS.createDemoData = function (database) {
+  IMS.createSampleData = function (database) {
     const random = sequence(20417);
     const pick = (list) => list[Math.floor(random() * list.length)];
     const { dates, round } = IMS;
@@ -173,7 +173,7 @@
           reason: 'sale',
           date: date,
           created_at: at(date, 9 + n * 2),
-          created_by: random() < 0.75 ? 'clerk' : 'manager',
+          created_by: random() < 0.75 ? 'Stock Clerk' : 'Store Manager',
           party: trade ? pick(TRADE_CUSTOMERS) : '',
           lines: Array.from(chosen).map((item) => ({
             item: item,
@@ -200,7 +200,7 @@
         reason: reason,
         date: date,
         created_at: at(date, 17),
-        created_by: 'manager',
+        created_by: 'Store Manager',
         party: reason === 'supplier_return' ? item.product.supplier : '',
         note: note,
         lines: [{ item: item, quantity: quantity }]
@@ -238,7 +238,7 @@
           reason: 'purchase',
           date: date,
           created_at: at(date, 8),
-          created_by: 'manager',
+          created_by: 'Store Manager',
           party: supplier,
           reference: DELIVERY_PREFIX[supplier] + (20000 + Math.floor(random() * 9000)),
           lines: lines
@@ -253,7 +253,7 @@
         reason: 'opening',
         date: firstDay,
         created_at: item.product.created_at,
-        created_by: 'manager',
+        created_by: 'Store Manager',
         lines: [{ item: item, quantity: round.quantity(item.onHand + issuedAfter(item, firstDay)) }]
       });
     });

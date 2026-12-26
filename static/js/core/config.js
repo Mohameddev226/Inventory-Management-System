@@ -1,7 +1,7 @@
 /*
  * Application configuration.
- * Everything that differs between shops, or between the static demo and a
- * future Django deployment, is set here.
+ * Everything that differs between shops, or between this static version and
+ * a future Django deployment, is set here.
  */
 (function (IMS) {
   'use strict';
@@ -20,6 +20,7 @@
      */
     routes: {
       login: 'index.html',
+      signup: 'signup.html',
       dashboard: 'dashboard.html',
       products: 'products.html',
       productForm: 'product-form.html',
@@ -31,16 +32,6 @@
       lowStock: 'low-stock.html',
       reports: 'reports.html'
     },
-
-    /*
-     * DEMONSTRATION ACCOUNTS ONLY.
-     * These are readable by anyone who opens the page source. They exist so the
-     * sign-in screen can be shown working; they do not protect anything.
-     */
-    demoAccounts: [
-      { username: 'manager', password: 'manager123', name: 'Store Manager' },
-      { username: 'clerk', password: 'clerk123', name: 'Stock Clerk' }
-    ],
 
     /* decimals: how many decimal places a quantity in this unit may have. */
     units: [

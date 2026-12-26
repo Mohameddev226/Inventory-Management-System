@@ -458,6 +458,13 @@ textarea.input {
   overflow-wrap: anywhere;
 }
 
+.table .cell-user {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .table .cell-actions {
   width: 1%;
   padding-block: 4px;

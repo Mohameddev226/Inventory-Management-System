@@ -6,7 +6,7 @@
  *
  * Page scripts never use this module; they go through /services. The only other
  * users are core/app.js (storage errors, changes made in other tabs) and
- * components/shell.js (the demo data menu). See docs/DJANGO_INTEGRATION.md.
+ * components/shell.js (the account menu). See docs/DJANGO_INTEGRATION.md.
  */
 (function (IMS) {
   'use strict';
@@ -45,7 +45,7 @@
     }
 
     if (text === null) {
-      const database = IMS.createDemoData(emptyDatabase());
+      const database = IMS.createSampleData(emptyDatabase());
       save(database);
       return database;
     }
@@ -78,7 +78,7 @@
       return database.sequences[sequence];
     },
 
-    loadDemoData: () => save(IMS.createDemoData(emptyDatabase())),
+    loadSampleData: () => save(IMS.createSampleData(emptyDatabase())),
     clear: () => save(emptyDatabase())
   };
 })((window.IMS = window.IMS || {}));

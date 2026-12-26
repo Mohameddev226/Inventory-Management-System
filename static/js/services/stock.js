@@ -119,13 +119,15 @@
 
   function describe(database) {
     const products = new Map(database.products.map((product) => [product.id, product]));
+    const names = IMS.auth.names();
     return rules.withBalances(database).map(function (movement) {
       const product = products.get(movement.product);
       return Object.assign(movement, {
         product_name: product.name,
         product_sku: product.sku,
         unit: product.unit,
-        value: movementValue(movement)
+        value: movementValue(movement),
+        created_by: names.get(movement.created_by) || movement.created_by
       });
     });
   }

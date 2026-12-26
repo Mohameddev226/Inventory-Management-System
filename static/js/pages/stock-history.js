@@ -41,7 +41,7 @@
               <td class="num">${row.type === 'in' ? format.number(row.quantity) : ''}</td>
               <td class="num">${row.type === 'out' ? format.number(row.quantity) : ''}</td>
               <td class="num hide-sm"><strong>${format.number(row.balance)}</strong> <span class="unit">${row.unit}</span></td>
-              <td class="hide-lg">${row.created_by}</td>
+              <td class="hide-lg cell-user" title="${row.created_by}">${row.created_by}</td>
             </tr>`
           )
         : IMS.table.empty(10, 'No stock movements found', 'Nothing was recorded for this period and these filters.')
