@@ -39,6 +39,8 @@
 
   /* Accounts created with Sign up. */
   const registered = () => readJson(ACCOUNTS_KEY) || [];
+  const tidyEmail = (email) => String(email || '').trim().toLowerCase();
+  const findAccount = (email) => registered().find((account) => account.username === tidyEmail(email));
 
   /* ---- Passwords ---- */
 
@@ -57,12 +59,6 @@
     return toHex(new Uint8Array(await crypto.subtle.deriveBits(settings, key, 256)));
   }
 
-  async function findAccount(username, password) {
-    const account = registered().find((item) => item.username === username);
-    if (!account) return null;
-    return (await hashPassword(password, account.salt, account.iterations)) === account.hash ? account : null;
-  }
-
   /* ---- Session ---- */
 
   /*
@@ -72,7 +68,7 @@
   function currentUser() {
     const session = readJson(SESSION_KEY);
     if (!session || (session.expires !== null && session.expires < Date.now())) return null;
-    return registered().some((account) => account.username === session.username) ? session : null;
+    return findAccount(session.username) ? session : null;
   }
 
   function startSession(account, remember) {
@@ -96,28 +92,32 @@
     key: SESSION_KEY,
     currentUser: currentUser,
 
+    /*
+     * Saying whether an email has an account is only reasonable while accounts
+     * live in the visitor's own browser. A server must not reveal it.
+     */
+    hasAccount: (email) => Boolean(findAccount(email)),
+
     /* username: the email address the account was created with. */
     async login({ username, password, remember }) {
       const fields = {};
-      const name = String(username || '').trim().toLowerCase();
-      if (!name) fields.username = 'Enter your email.';
+      const account = findAccount(username);
+      if (!tidyEmail(username)) fields.username = 'Enter your email.';
+      else if (!account) fields.username = 'There is no account with this email in this browser yet.';
       if (!password) fields.password = 'Enter your password.';
       if (Object.keys(fields).length) throw new IMS.ValidationError(fields);
 
-      const account = await findAccount(name, password);
-      if (!account) {
-        throw new IMS.ValidationError({
-          non_field_errors: 'The email or password is not correct. An account works only in the browser where it was created.'
-        });
+      if ((await hashPassword(password, account.salt, account.iterations)) !== account.hash) {
+        throw new IMS.ValidationError({ password: 'The password is not correct.' });
       }
       return startSession(account, remember);
     },
 
-    /* Creates an account and signs it in. The email address becomes the username. */
+    /* Creates an account. Signing in is a separate step. The email address becomes the username. */
     async register({ name, email, password, password_confirm }) {
       const fields = {};
       const fullName = String(name || '').trim().replace(/\s+/g, ' ');
-      const username = String(email || '').trim().toLowerCase();
+      const username = tidyEmail(email);
 
       if (!fullName) fields.name = 'Enter your full name.';
       else if (fullName.length > 60) fields.name = 'Use 60 characters or fewer.';
@@ -125,7 +125,7 @@
       if (!username) fields.email = 'Enter your email address.';
       else if (username.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)) {
         fields.email = 'Enter an email address like name@example.com.';
-      } else if (registered().some((account) => account.username === username)) {
+      } else if (findAccount(username)) {
         fields.email = 'This email already has an account. Sign in instead.';
       }
 
@@ -148,7 +148,6 @@
         created_at: new Date().toISOString()
       };
       writeJson(ACCOUNTS_KEY, registered().concat(account));
-      return startSession(account, false);
     },
 
     /* Names to show for the usernames stored on stock movements. */

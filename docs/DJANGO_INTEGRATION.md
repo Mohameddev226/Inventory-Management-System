@@ -151,7 +151,7 @@ Browser checks are only a convenience. Repeat all of these in Python:
 2. Replace `static/...` with `{% static %}` and page addresses with `{% url %}`. In JavaScript, page addresses are only in `config.routes`.
 3. Use `django.contrib.auth` for login and logout, and `@login_required` or `LoginRequiredMixin` on every page and endpoint. Handle `signup.html` with a form based on `BaseUserCreationForm` that saves the email address, in lower case, as the username, so that signing in works as it does now. Django then checks and hashes the passwords. Decide first who may register: with an open sign-up page, anyone who finds the address can see the stock.
 4. Remove the note about accounts from `signup.html`, and `data-auth="required"` from each `<html>` tag.
-5. Replace `services/auth.js` with a version whose `currentUser()` returns the user printed by the template and whose `guard()` does nothing. Accounts made in the browser cannot be moved over; people sign up again.
+5. Replace `services/auth.js` with a version whose `currentUser()` returns the user printed by the template and whose `guard()` does nothing. Accounts made in the browser cannot be moved over; people sign up again. Remove `hasAccount()` and the message in `pages/login.js` that uses it: a server must answer a wrong email and a wrong password in the same way, or strangers can find out who has an account.
 6. Remove what depended on local storage: the two data entries in the account menu (`shell.js`), and the storage message and the `storage` listener in `core/app.js`.
 
 ## 5. Hosting

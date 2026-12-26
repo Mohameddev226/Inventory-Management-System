@@ -15,7 +15,7 @@ This is a **frontend demonstration**.
 
 ## Accounts
 
-**Sign up** creates an account from a name, an email address and a password, and opens the dashboard. After that, the email address and password work on the sign-in page of the same browser. There is no way to recover a forgotten password in this version.
+**Sign up** creates an account from a name, an email address and a password, then opens the sign-in page. The dashboard opens only after signing in with that email address and password, in the same browser. There is no way to recover a forgotten password in this version.
 
 There are no built-in accounts, so the first step in a new browser is always **Sign up**.
 

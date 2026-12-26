@@ -225,8 +225,18 @@ textarea.input {
   color: #7a1a12;
 }
 
+.alert-success {
+  border-color: #b4d3bf;
+  background: #f0f7f2;
+  color: #1d5733;
+}
+
 .alert .button {
   margin-top: 10px;
+}
+
+.alert strong {
+  overflow-wrap: anywhere;
 }
 
 /* ---- Panels ---- */
