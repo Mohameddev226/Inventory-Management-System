@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add product · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/pages/product-form.js" defer></script>
+</head>
+<body data-nav="products">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="products.html">Products</a> / <span id="crumb">Add product</span></nav>
+      <div class="page-head">
+        <div>
+          <h1>Add product</h1>
+          <p id="subtitle"></p>
+        </div>
+      </div>
+
+      <section class="panel form-panel not-found-panel" id="not-found" hidden>
+        <h2>Product not found</h2>
+        <p>It may have been deleted, or the address may be wrong.</p>
+        <a class="button" href="products.html">Back to products</a>
+      </section>
+
+      <form class="panel form-panel" id="product-form" novalidate>
+        <div data-form-alert></div>
+
+        <section class="form-section" aria-labelledby="section-product">
+          <div>
+            <h2 id="section-product">Product</h2>
+            <p>How it appears in lists, on documents and in search.</p>
+          </div>
+          <div class="form-grid">
+            <div class="field span-6">
+              <label for="name">Name</label>
+              <input type="text" class="input" id="name" name="name" maxlength="120" placeholder="For example, Claw hammer 16 oz" autocomplete="off" />
+            </div>
+            <div class="field span-6">
+              <div class="label-row">
+                <label for="category">Category</label>
+                <button type="button" class="link" id="new-category">New category</button>
+              </div>
+              <select class="input" id="category" name="category"></select>
+            </div>
+            <div class="field span-3">
+              <label for="sku">SKU</label>
+              <input type="text" class="input input-upper" id="sku" name="sku" maxlength="30" autocomplete="off" />
+              <p class="hint" id="sku-hint">Suggested from the category. You can change it.</p>
+            </div>
+            <div class="field span-3">
+              <label for="barcode">Barcode <span class="optional">(optional)</span></label>
+              <input type="text" class="input" id="barcode" name="barcode" maxlength="14" inputmode="numeric" autocomplete="off" />
+              <p class="hint">8 to 14 digits, as printed on the pack.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="section-price">
+          <div>
+            <h2 id="section-price">Prices</h2>
+            <p>Per unit, before tax.</p>
+          </div>
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="cost_price">Cost price</label>
+              <input type="text" class="input input-num" id="cost_price" name="cost_price" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+            </div>
+            <div class="field span-2">
+              <label for="selling_price">Selling price</label>
+              <input type="text" class="input input-num" id="selling_price" name="selling_price" inputmode="decimal" placeholder="0.00" autocomplete="off" />
+            </div>
+            <dl class="read-only span-2">
+              <dt>Margin</dt>
+              <dd id="margin">–</dd>
+            </dl>
+            <p class="is-negative span-6" id="margin-warning" hidden>The selling price is below cost. You can still save the product.</p>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="section-stock">
+          <div>
+            <h2 id="section-stock">Stock</h2>
+            <p>The product is listed under Low stock once it falls to the reorder level.</p>
+          </div>
+          <div class="form-grid">
+            <div class="field span-3">
+              <label for="unit">Unit</label>
+              <select class="input" id="unit" name="unit"></select>
+              <p class="hint" id="unit-hint" hidden>Fixed, because stock has been recorded in this unit.</p>
+            </div>
+            <div class="field span-3" id="opening-field">
+              <label for="opening_quantity">Quantity in stock now <span class="optional">(optional)</span></label>
+              <div class="input-group">
+                <input type="text" class="input input-num" id="opening_quantity" name="opening_quantity" inputmode="decimal" placeholder="0" autocomplete="off" />
+                <span class="input-addon" data-unit></span>
+              </div>
+            </div>
+            <dl class="read-only span-3" id="on-hand" hidden>
+              <dt>Quantity on hand</dt>
+              <dd></dd>
+            </dl>
+            <div class="field span-3">
+              <label for="reorder_level">Reorder level <span class="optional">(optional)</span></label>
+              <div class="input-group">
+                <input type="text" class="input input-num" id="reorder_level" name="reorder_level" inputmode="decimal" placeholder="0" autocomplete="off" />
+                <span class="input-addon" data-unit></span>
+              </div>
+            </div>
+            <div class="field span-3">
+              <label for="reorder_quantity">Usual order quantity <span class="optional">(optional)</span></label>
+              <div class="input-group">
+                <input type="text" class="input input-num" id="reorder_quantity" name="reorder_quantity" inputmode="decimal" placeholder="0" autocomplete="off" />
+                <span class="input-addon" data-unit></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="section-supply">
+          <div>
+            <h2 id="section-supply">Supplier and storage</h2>
+            <p>Low stock groups products by supplier.</p>
+          </div>
+          <div class="form-grid">
+            <div class="field span-3">
+              <label for="supplier">Supplier <span class="optional">(optional)</span></label>
+              <input type="text" class="input" id="supplier" name="supplier" maxlength="80" list="supplier-list" autocomplete="off" />
+              <datalist id="supplier-list"></datalist>
+            </div>
+            <div class="field span-3">
+              <label for="location">Shelf or bin <span class="optional">(optional)</span></label>
+              <input type="text" class="input" id="location" name="location" maxlength="30" placeholder="For example, B1-04" autocomplete="off" />
+            </div>
+            <div class="field span-6">
+              <label for="notes">Notes <span class="optional">(optional)</span></label>
+              <textarea class="input" id="notes" name="notes" maxlength="500" rows="3"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <div class="form-actions">
+          <button type="submit" class="button button-primary" id="save">Add product</button>
+          <button type="submit" class="button" id="save-another">Add and enter another</button>
+          <a class="button" href="products.html" id="cancel">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

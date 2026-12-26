@@ -1,0 +1,77 @@
+/* Paper version: the document or table only, in black on white. */
+
+@page {
+  margin: 14mm;
+}
+
+body {
+  background: #fff;
+  font-size: 10.5pt;
+}
+
+.sidebar,
+.topbar,
+.page-actions,
+.filters,
+.tabs,
+.pager-buttons,
+.report-list,
+.notice button,
+.no-print,
+#toast,
+.dialog-head .icon-button,
+.dialog-foot {
+  display: none !important;
+}
+
+.workspace,
+.main {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reports {
+  display: block;
+}
+
+.panel,
+.figures {
+  border: 0;
+}
+
+.table th,
+.table td {
+  padding: 4px 8px;
+}
+
+.table thead {
+  display: table-header-group;
+}
+
+.table thead th {
+  position: static;
+}
+
+.table tr {
+  break-inside: avoid;
+}
+
+a,
+.link {
+  color: inherit;
+}
+
+/* When a stock document is open, print it instead of the page behind it. */
+body:has(dialog[open]) > :not(dialog) {
+  display: none !important;
+}
+
+.dialog {
+  position: static;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  box-shadow: none;
+}

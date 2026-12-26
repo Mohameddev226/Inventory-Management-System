@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js" defer></script>
+  <script src="static/js/core/dom.js" defer></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/auth.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/pages/login.js" defer></script>
+</head>
+<body>
+  <div class="login">
+    <header class="login-side">
+      <div>
+        <div class="brand-name">InventoryMS</div>
+        <div id="store-name"></div>
+      </div>
+      <p>Products, stock and reports for one shop.</p>
+    </header>
+
+    <main class="login-main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <h1>Sign in</h1>
+      <form id="login-form" novalidate>
+        <div data-form-alert></div>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password">
+            <input type="password" class="input" id="password" name="password" autocomplete="current-password" />
+            <button type="button" class="link" id="toggle-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" name="remember" />
+          <span>Keep me signed in on this computer</span>
+        </label>
+        <button type="submit" class="button button-primary">Sign in</button>
+      </form>
+
+      <section class="login-demo" aria-labelledby="demo-title">
+        <h2 id="demo-title">Demonstration accounts</h2>
+        <p>Sign-in is checked in your browser only and does not protect data. Do not enter a real password.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Account</th><th scope="col">Username</th><th scope="col">Password</th><th></th></tr>
+          </thead>
+          <tbody id="demo-accounts"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reports · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/components/period-filter.js" defer></script>
+  <script src="static/js/pages/reports.js" defer></script>
+</head>
+<body data-nav="reports">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <div class="page-head">
+        <h1>Reports</h1>
+        <div class="page-actions">
+          <button type="button" class="button" id="print">Print</button>
+          <button type="button" class="button" id="export">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="reports">
+        <nav class="report-list" id="report-list" aria-label="Reports">
+          <ul>
+            <li><a href="reports.html" data-report="valuation">Stock valuation</a></li>
+            <li><a href="reports.html?report=movement" data-report="movement">Stock movement</a></li>
+            <li><a href="reports.html?report=sales" data-report="sales">Sales and margin</a></li>
+            <li><a href="reports.html?report=slow" data-report="slow">Slow-moving stock</a></li>
+          </ul>
+        </nav>
+
+        <section class="panel" aria-labelledby="report-title">
+          <form class="filters" id="filters">
+            <div class="field" data-filter="category">
+              <label for="category">Category</label>
+              <select class="input" id="category" name="category"></select>
+            </div>
+            <div class="field" data-filter="days" hidden>
+              <label for="days">Not issued for</label>
+              <select class="input" id="days" name="days">
+                <option value="14">14 days or more</option>
+                <option value="30" selected>30 days or more</option>
+                <option value="60">60 days or more</option>
+              </select>
+            </div>
+            <div class="field" data-filter="period" hidden>
+              <label for="period">Period</label>
+              <select class="input" id="period" name="period"></select>
+            </div>
+            <div class="field field-date" data-filter="period" hidden>
+              <label for="date_from">From</label>
+              <input type="date" class="input" id="date_from" name="date_from" />
+            </div>
+            <div class="field field-date" data-filter="period" hidden>
+              <label for="date_to">To</label>
+              <input type="date" class="input" id="date_to" name="date_to" />
+            </div>
+          </form>
+
+          <div class="report-head">
+            <h2 id="report-title"></h2>
+            <p id="report-about"></p>
+            <p class="report-scope" id="report-scope"></p>
+          </div>
+          <dl class="report-summary" id="report-summary"></dl>
+          <table class="table table-hover" id="report-table"></table>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

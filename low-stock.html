@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Low stock · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/pages/low-stock.js" defer></script>
+</head>
+<body data-nav="lowStock">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <div class="page-head">
+        <div>
+          <h1>Low stock</h1>
+          <p>Products at or below their reorder level, grouped by supplier for ordering.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="button" id="print">Print</button>
+          <button type="button" class="button" id="export">Export CSV</button>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="Products to reorder">
+        <form class="filters" id="filters">
+          <div class="field">
+            <label for="supplier">Supplier</label>
+            <select class="input" id="supplier" name="supplier"></select>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select class="input" id="category" name="category"></select>
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select class="input" id="status" name="status">
+              <option value="">Low and out of stock</option>
+              <option value="low">Low only</option>
+              <option value="out">Out of stock only</option>
+            </select>
+          </div>
+        </form>
+
+        <table class="table table-hover table-sticky" id="low-stock">
+          <thead>
+            <tr>
+              <th scope="col" class="hide-lg">SKU</th>
+              <th scope="col">Product</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">On hand</th>
+              <th scope="col" class="num hide-sm">Reorder level</th>
+              <th scope="col" class="num">Order quantity</th>
+              <th scope="col" class="num hide-lg">Unit cost</th>
+              <th scope="col" class="num hide-sm">Estimated cost</th>
+            </tr>
+          </thead>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

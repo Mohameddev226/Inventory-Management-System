@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/components/stock-documents.js" defer></script>
+  <script src="static/js/pages/dashboard.js" defer></script>
+</head>
+<body data-nav="dashboard">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <div class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="today"></p>
+        </div>
+        <div class="page-actions">
+          <a class="button" href="stock-in.html">Stock in</a>
+          <a class="button" href="stock-out.html">Stock out</a>
+          <a class="button button-primary" href="product-form.html">Add product</a>
+        </div>
+      </div>
+
+      <section class="panel getting-started" id="getting-started" hidden>
+        <h2>Set up your inventory</h2>
+        <ol>
+          <li><a href="categories.html">Add the categories</a> you sort products into.</li>
+          <li><a href="product-form.html">Add your products</a> with their prices and the quantity you have now.</li>
+          <li>Record <a href="stock-in.html">deliveries</a> and <a href="stock-out.html">sales</a> as they happen.</li>
+        </ol>
+      </section>
+
+      <dl class="figures">
+        <div>
+          <dt>Active products</dt>
+          <dd id="figure-products"></dd>
+          <dd id="figure-products-note"></dd>
+        </div>
+        <div>
+          <dt>Low stock</dt>
+          <dd id="figure-low"></dd>
+          <dd><a href="low-stock.html?status=low">View products</a></dd>
+        </div>
+        <div>
+          <dt>Out of stock</dt>
+          <dd id="figure-out"></dd>
+          <dd><a href="low-stock.html?status=out">View products</a></dd>
+        </div>
+        <div>
+          <dt>Stock value at cost</dt>
+          <dd id="figure-value"></dd>
+          <dd id="figure-value-note"></dd>
+        </div>
+      </dl>
+
+      <div class="dashboard">
+        <div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>To reorder</h2>
+              <a href="low-stock.html" id="reorder-all" hidden></a>
+            </div>
+            <table class="table" id="reorder">
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="num">On hand</th>
+                  <th scope="col" class="num hide-sm">Reorder level</th>
+                  <th scope="col" class="num hide-sm">Order quantity</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Latest stock movements</h2>
+              <a href="stock-history.html">Stock history</a>
+            </div>
+            <table class="table" id="movements">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col" class="hide-md">Document</th>
+                  <th scope="col">Product</th>
+                  <th scope="col" class="hide-sm">Reason</th>
+                  <th scope="col" class="num">Change</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </div>
+
+        <div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Last 7 days</h2>
+              <a href="reports.html?report=sales&amp;period=week">Sales report</a>
+            </div>
+            <dl class="week" id="week"></dl>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Stock value by category</h2>
+              <a href="reports.html">Valuation</a>
+            </div>
+            <table class="table" id="categories">
+              <thead>
+                <tr>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="num">At cost</th>
+                  <th scope="col" class="num">Share</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

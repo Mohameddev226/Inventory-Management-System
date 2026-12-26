@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/pages/products.js" defer></script>
+</head>
+<body data-nav="products">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <div class="page-head">
+        <h1>Products</h1>
+        <div class="page-actions">
+          <button type="button" class="button" id="export">Export CSV</button>
+          <a class="button button-primary" href="product-form.html">Add product</a>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="Product list">
+        <div class="tabs" id="views" role="group" aria-label="Show">
+          <button type="button" data-view="all" aria-pressed="true">All active <span class="tab-count"></span></button>
+          <button type="button" data-view="in" aria-pressed="false">In stock <span class="tab-count"></span></button>
+          <button type="button" data-view="low" aria-pressed="false">Low <span class="tab-count"></span></button>
+          <button type="button" data-view="out" aria-pressed="false">Out of stock <span class="tab-count"></span></button>
+          <button type="button" data-view="discontinued" aria-pressed="false">Discontinued <span class="tab-count"></span></button>
+        </div>
+
+        <form class="filters" id="filters">
+          <div class="field field-search">
+            <label for="search">Search</label>
+            <input type="search" class="input" id="search" name="search" placeholder="Name, SKU, barcode or location" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select class="input" id="category" name="category"></select>
+          </div>
+          <div class="field">
+            <label for="supplier">Supplier</label>
+            <select class="input" id="supplier" name="supplier"></select>
+          </div>
+          <button type="button" class="button" id="clear-filters" hidden>Clear filters</button>
+        </form>
+
+        <table class="table table-hover table-sticky" id="products">
+          <thead>
+            <tr>
+              <th scope="col" class="hide-sm"><button type="button" data-sort="sku">SKU</button></th>
+              <th scope="col"><button type="button" data-sort="name">Product</button></th>
+              <th scope="col" class="hide-lg"><button type="button" data-sort="category_name">Category</button></th>
+              <th scope="col" class="hide-xl"><button type="button" data-sort="location">Location</button></th>
+              <th scope="col" class="num"><button type="button" data-sort="quantity">On hand</button></th>
+              <th scope="col" class="num hide-md"><button type="button" data-sort="reorder_level">Reorder level</button></th>
+              <th scope="col"><button type="button" data-sort="stock_status">Status</button></th>
+              <th scope="col" class="num hide-lg"><button type="button" data-sort="cost_price">Cost</button></th>
+              <th scope="col" class="num hide-md"><button type="button" data-sort="selling_price">Price</button></th>
+              <th scope="col" class="num hide-lg"><button type="button" data-sort="cost_value">Stock value</button></th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot class="hide-lg" hidden>
+            <tr>
+              <th scope="row" colspan="2">Total for this list, at cost</th>
+              <td></td>
+              <td class="hide-xl"></td>
+              <td colspan="5"></td>
+              <td class="num" id="stock-value"></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="pager" id="pager"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/components/stock-documents.js" defer></script>
+  <script src="static/js/pages/product-detail.js" defer></script>
+</head>
+<body data-nav="products">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="products.html">Products</a> / <span id="crumb">Product</span></nav>
+
+      <section class="panel not-found-panel" id="not-found" hidden>
+        <h2>Product not found</h2>
+        <p>It may have been deleted, or the address may be wrong.</p>
+        <a class="button" href="products.html">Back to products</a>
+      </section>
+
+      <div id="product" hidden>
+        <div class="page-head">
+          <div>
+            <h1></h1>
+            <p><span id="subtitle"></span> <span class="tag" id="discontinued" hidden>Discontinued</span></p>
+          </div>
+          <div class="page-actions">
+            <a class="button" id="stock-in">Stock in</a>
+            <a class="button" id="stock-out">Stock out</a>
+            <a class="button" id="edit">Edit</a>
+            <button type="button" class="button" id="more" aria-haspopup="menu">More</button>
+          </div>
+        </div>
+
+        <dl class="figures">
+          <div>
+            <dt>On hand</dt>
+            <dd id="figure-quantity"></dd>
+            <dd id="figure-status"></dd>
+          </div>
+          <div>
+            <dt>Reorder level</dt>
+            <dd id="figure-level"></dd>
+            <dd id="figure-order"></dd>
+          </div>
+          <div>
+            <dt>Stock value at cost</dt>
+            <dd id="figure-value"></dd>
+            <dd id="figure-retail"></dd>
+          </div>
+          <div>
+            <dt>Selling price</dt>
+            <dd id="figure-price"></dd>
+            <dd id="figure-margin"></dd>
+          </div>
+        </dl>
+
+        <div class="product-layout">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Stock movements</h2>
+              <a id="all-movements" hidden></a>
+            </div>
+            <table class="table" id="movements">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col" class="hide-sm">Document</th>
+                  <th scope="col">Reason</th>
+                  <th scope="col" class="num">In</th>
+                  <th scope="col" class="num">Out</th>
+                  <th scope="col" class="num">Balance</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Details</h2></div>
+            <dl class="details" id="details"></dl>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

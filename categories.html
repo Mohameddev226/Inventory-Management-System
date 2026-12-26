@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Categories · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/pages/categories.js" defer></script>
+</head>
+<body data-nav="categories">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <div class="page-head">
+        <h1>Categories</h1>
+        <div class="page-actions">
+          <button type="button" class="button button-primary" id="add-category">Add category</button>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="Category list">
+        <table class="table table-hover" id="categories">
+          <thead>
+            <tr>
+              <th scope="col" class="hide-sm">Code</th>
+              <th scope="col">Category</th>
+              <th scope="col" class="num">Products</th>
+              <th scope="col" class="num hide-md">To reorder</th>
+              <th scope="col" class="num hide-sm">Stock value at cost</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot hidden>
+            <tr>
+              <td class="hide-sm"></td>
+              <th scope="row">Total</th>
+              <td class="num" id="total-products"></td>
+              <td class="num hide-md" id="total-attention"></td>
+              <td class="num hide-sm" id="total-value"></td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

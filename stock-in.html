@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock in · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/components/stock-documents.js" defer></script>
+  <script src="static/js/pages/stock-entry.js" defer></script>
+</head>
+<body data-nav="stockIn">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <div class="page-head">
+        <div>
+          <h1>Stock in</h1>
+          <p>Record goods arriving: supplier deliveries, customer returns and count surpluses.</p>
+        </div>
+      </div>
+
+      <form class="panel" id="stock-form" data-type="in" novalidate>
+        <div data-form-alert></div>
+
+        <div class="document-fields">
+          <div class="field">
+            <label for="reason">Reason</label>
+            <select class="input" id="reason" name="reason"></select>
+          </div>
+          <div class="field">
+            <label for="party">Supplier</label>
+            <input type="text" class="input" id="party" name="party" maxlength="80" autocomplete="off" />
+            <datalist id="supplier-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="reference">Reference</label>
+            <input type="text" class="input" id="reference" name="reference" maxlength="40" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="date">Date received</label>
+            <input type="date" class="input" id="date" name="date" />
+          </div>
+        </div>
+
+        <div class="document-add">
+          <label class="label" for="line-picker">Add a product</label>
+          <div class="picker">
+            <input type="text" class="input" id="line-picker" data-line-picker placeholder="Scan a barcode, or type a name or SKU" autocomplete="off" />
+          </div>
+        </div>
+
+        <table class="table lines">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col" class="num">In stock</th>
+              <th scope="col" class="num">Quantity</th>
+              <th scope="col" class="num col-amount">Unit cost</th>
+              <th scope="col" class="num col-amount">Line cost</th>
+              <th scope="col" class="num">Stock after</th>
+              <th scope="col"><span class="visually-hidden">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody data-lines></tbody>
+        </table>
+
+        <div class="document-foot">
+          <div class="field">
+            <label for="note">Note <span class="optional">(optional)</span></label>
+            <input type="text" class="input" id="note" name="note" maxlength="200" autocomplete="off" />
+            <label class="checkbox" data-update-cost>
+              <input type="checkbox" name="update_cost" checked />
+              <span>Save these unit costs as the products’ new cost prices</span>
+            </label>
+          </div>
+          <dl class="document-total">
+            <dt class="col-amount">Total cost</dt>
+            <dd class="col-amount" data-document-total></dd>
+            <dt class="visually-hidden">Lines</dt>
+            <dd class="count muted" data-line-count></dd>
+          </dl>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="button button-primary">Record stock in</button>
+          <button type="button" class="button" data-clear>Clear</button>
+        </div>
+      </form>
+
+      <h2 class="section-title" id="recent-title">Recently received</h2>
+      <section class="panel" aria-labelledby="recent-title">
+        <table class="table" id="recent-documents">
+          <thead>
+            <tr>
+              <th scope="col">Document</th>
+              <th scope="col">Date</th>
+              <th scope="col" class="hide-sm">Reason</th>
+              <th scope="col" class="hide-md">Products</th>
+              <th scope="col" class="num">Amount</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

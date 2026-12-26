@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-auth="required">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock history · InventoryMS</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="static/css/base.css" />
+  <link rel="stylesheet" href="static/css/layout.css" />
+  <link rel="stylesheet" href="static/css/components.css" />
+  <link rel="stylesheet" href="static/css/pages.css" />
+  <link rel="stylesheet" href="static/css/print.css" media="print" />
+  <script src="static/js/core/config.js"></script>
+  <script src="static/js/core/dom.js"></script>
+  <script src="static/js/services/auth.js"></script>
+  <script src="static/js/core/format.js" defer></script>
+  <script src="static/js/core/storage.js" defer></script>
+  <script src="static/js/core/app.js" defer></script>
+  <script src="static/js/data/seed.js" defer></script>
+  <script src="static/js/services/rules.js" defer></script>
+  <script src="static/js/services/categories.js" defer></script>
+  <script src="static/js/services/products.js" defer></script>
+  <script src="static/js/services/stock.js" defer></script>
+  <script src="static/js/services/reports.js" defer></script>
+  <script src="static/js/components/overlays.js" defer></script>
+  <script src="static/js/components/forms.js" defer></script>
+  <script src="static/js/components/tables.js" defer></script>
+  <script src="static/js/components/product-picker.js" defer></script>
+  <script src="static/js/components/catalog-actions.js" defer></script>
+  <script src="static/js/components/stock-documents.js" defer></script>
+  <script src="static/js/components/period-filter.js" defer></script>
+  <script src="static/js/pages/stock-history.js" defer></script>
+</head>
+<body data-nav="stockHistory">
+  <aside class="sidebar" id="app-sidebar"></aside>
+
+  <div class="workspace">
+    <header class="topbar" id="app-topbar"></header>
+    <script src="static/js/components/shell.js"></script>
+
+    <main class="main">
+      <noscript><p class="alert">This application needs JavaScript to be turned on.</p></noscript>
+
+      <div class="page-head">
+        <div>
+          <h1>Stock history</h1>
+          <p id="period-label"></p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="button" id="print">Print</button>
+          <button type="button" class="button" id="export">Export CSV</button>
+        </div>
+      </div>
+
+      <section class="panel" aria-label="Stock movements">
+        <form class="filters" id="filters">
+          <div class="field field-search">
+            <label for="search">Search</label>
+            <input type="search" class="input" id="search" name="search" placeholder="Product, document, supplier or reference" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="kind">Movement</label>
+            <select class="input" id="kind" name="kind"></select>
+          </div>
+          <div class="field">
+            <label for="period">Period</label>
+            <select class="input" id="period" name="period"></select>
+          </div>
+          <div class="field field-date">
+            <label for="date_from">From</label>
+            <input type="date" class="input" id="date_from" name="date_from" />
+          </div>
+          <div class="field field-date">
+            <label for="date_to">To</label>
+            <input type="date" class="input" id="date_to" name="date_to" />
+          </div>
+          <button type="button" class="button" id="clear-filters" hidden>Clear filters</button>
+        </form>
+
+        <div class="notice" id="one-product" hidden>
+          <span>Showing only <strong id="one-product-name"></strong></span>
+          <button type="button" class="link" id="all-products">Show all products</button>
+        </div>
+
+        <table class="table table-hover table-sticky" id="history">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col" class="hide-sm">Document</th>
+              <th scope="col" class="hide-xl">SKU</th>
+              <th scope="col">Product</th>
+              <th scope="col" class="hide-md">Reason</th>
+              <th scope="col" class="hide-xl">Customer or supplier</th>
+              <th scope="col" class="num">In</th>
+              <th scope="col" class="num">Out</th>
+              <th scope="col" class="num hide-sm">Balance</th>
+              <th scope="col" class="hide-lg">User</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="pager" id="pager"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
