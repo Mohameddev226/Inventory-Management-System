@@ -97,24 +97,10 @@
 
   function openAccountMenu(event) {
     IMS.menu.open(event.currentTarget, [
-      { label: 'Restore sample data', action: restoreSample },
       { label: 'Start with an empty inventory', action: clearAll },
       { separator: true },
       { label: 'Sign out', action: () => IMS.auth.logout() }
     ]);
-  }
-
-  async function restoreSample() {
-    const agreed = await IMS.dialog.confirm({
-      title: 'Restore sample data?',
-      message: 'All products, categories and stock movements in this browser will be replaced with the original sample data.',
-      confirm: 'Restore sample data',
-      danger: true
-    });
-    if (!agreed) return;
-    IMS.storage.loadSampleData();
-    IMS.flash('Sample data restored.');
-    location.href = url('dashboard');
   }
 
   async function clearAll() {

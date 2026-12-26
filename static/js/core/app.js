@@ -54,11 +54,11 @@
     IMS.setHtml(
       alert,
       IMS.html`<p><strong>${error.message}</strong></p>
-        <p>You can replace the saved data with the sample data. Anything recorded in this browser will be lost.</p>
-        <button type="button" class="button" id="storage-restore">Restore sample data</button>`
+        <p>You can start again with an empty inventory. Anything recorded in this browser will be lost.</p>
+        <button type="button" class="button" id="storage-clear">Start with an empty inventory</button>`
     );
-    IMS.$('#storage-restore').addEventListener('click', function () {
-      IMS.storage.loadSampleData();
+    IMS.$('#storage-clear').addEventListener('click', function () {
+      IMS.storage.clear();
       location.reload();
     });
   };

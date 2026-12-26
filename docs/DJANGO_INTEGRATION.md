@@ -12,7 +12,7 @@ For the developer who connects this frontend to Django. Nothing here exists yet;
 | `js/services/categories.js`, `products.js`, `stock.js`, `reports.js` | Keep every function name; replace the bodies with calls to the API. |
 | `js/services/rules.js` | The rules move to Python. Keep `ValidationError` and `sum`, which the pages use. |
 | `js/services/auth.js` | Replaced by Django's own accounts, login and sign-up. |
-| `js/core/storage.js`, `js/data/seed.js` | Deleted. |
+| `js/core/storage.js` | Deleted. |
 
 Every service function already returns a promise, field names already use Django's `snake_case`, and list functions already return `{ count, results }`. That is why the pages do not need to change.
 
@@ -152,7 +152,7 @@ Browser checks are only a convenience. Repeat all of these in Python:
 3. Use `django.contrib.auth` for login and logout, and `@login_required` or `LoginRequiredMixin` on every page and endpoint. Handle `signup.html` with a form based on `BaseUserCreationForm` that saves the email address, in lower case, as the username, so that signing in works as it does now. Django then checks and hashes the passwords. Decide first who may register: with an open sign-up page, anyone who finds the address can see the stock.
 4. Remove the note about accounts from `signup.html`, and `data-auth="required"` from each `<html>` tag.
 5. Replace `services/auth.js` with a version whose `currentUser()` returns the user printed by the template and whose `guard()` does nothing. Accounts made in the browser cannot be moved over; people sign up again. Remove `hasAccount()` and the message in `pages/login.js` that uses it: a server must answer a wrong email and a wrong password in the same way, or strangers can find out who has an account.
-6. Remove what depended on local storage: the two data entries in the account menu (`shell.js`), and the storage message and the `storage` listener in `core/app.js`.
+6. Remove what depended on local storage: the "Start with an empty inventory" entry in the account menu (`shell.js`), and the storage message and the `storage` listener in `core/app.js`.
 
 ## 5. Hosting
 

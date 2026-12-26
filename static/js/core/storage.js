@@ -26,6 +26,32 @@
     };
   }
 
+  /*
+   * Earlier versions filled a new browser with a sample shop of 47 products in 8
+   * categories. A copy that nobody has added to or changed is replaced with an
+   * empty inventory. Entries made by a person carry that person's email address.
+   */
+  function isUntouchedSample({ sequences, categories, products, movements }) {
+    return (
+      sequences.category === 8 &&
+      categories.length === 8 &&
+      sequences.product === 47 &&
+      products.length === 47 &&
+      products.every(function (product, i) {
+        const barcode = '20' + String(4100 + i * 7).padStart(10, '0');
+        const edited = Math.abs(Date.parse(product.updated_at) - Date.parse(product.created_at)) > 3600000;
+        return product.barcode.startsWith(barcode) && !edited;
+      }) &&
+      !movements.some((movement) => movement.created_by.includes('@'))
+    );
+  }
+
+  function startEmpty() {
+    const database = emptyDatabase();
+    save(database);
+    return database;
+  }
+
   function save(database) {
     try {
       localStorage.setItem(KEY, JSON.stringify(database));
@@ -44,19 +70,18 @@
       throw new StorageError('This browser is blocking storage for this site, so inventory data cannot be loaded.');
     }
 
-    if (text === null) {
-      const database = IMS.createSampleData(emptyDatabase());
-      save(database);
-      return database;
-    }
+    if (text === null) return startEmpty();
 
+    let database;
     try {
-      const database = JSON.parse(text);
-      if (database.schema === SCHEMA) return database;
+      database = JSON.parse(text);
     } catch (error) {
       /* Falls through to the message below. The stored text is left untouched. */
     }
-    throw new StorageError('The inventory data saved in this browser cannot be read.');
+    if (!database || database.schema !== SCHEMA) {
+      throw new StorageError('The inventory data saved in this browser cannot be read.');
+    }
+    return isUntouchedSample(database) ? startEmpty() : database;
   }
 
   IMS.StorageError = StorageError;
@@ -78,7 +103,6 @@
       return database.sequences[sequence];
     },
 
-    loadSampleData: () => save(IMS.createSampleData(emptyDatabase())),
-    clear: () => save(emptyDatabase())
+    clear: startEmpty
   };
 })((window.IMS = window.IMS || {}));

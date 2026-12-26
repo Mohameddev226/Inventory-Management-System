@@ -21,7 +21,7 @@ There are no built-in accounts, so the first step in a new browser is always **S
 
 All accounts belong to the same shop: they see the same stock and can do the same things. The name of the person is recorded on each stock movement.
 
-The first visit loads sample data for a fictional hardware shop. The account menu, top right, can restore that data or start an empty inventory.
+The inventory starts empty. Add categories first, then products, then record deliveries and sales. **Start with an empty inventory** in the account menu, top right, deletes everything recorded in that browser.
 
 ## Pages
 
@@ -131,7 +131,6 @@ static/
     print.css                     Printed version
   js/
     core/                         Configuration, safe HTML, formatting, storage, start-up
-    data/seed.js                  Sample data
     services/                     Business logic, the only layer that knows where data lives
     components/                   Parts shared by several pages
     pages/                        One script per page
