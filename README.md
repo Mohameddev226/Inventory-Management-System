@@ -103,6 +103,18 @@ Netlify gives the site an address ending in `.netlify.app` and publishes again a
 
 A published site is public. Visitors can sign in with the demo accounts, but each one works on a separate copy of the data in their own browser.
 
+## Publish it on GitHub Pages
+
+This is an alternative to Netlify. On a free GitHub account the repository has to be public.
+
+1. In the repository, open **Settings**, then **Pages**.
+2. Under **Source**, choose **Deploy from a branch**.
+3. Choose `main` and `/ (root)`, then save.
+
+The site appears at `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/` and is published again after every push. Keep the empty `.nojekyll` file: without it GitHub tries to process the files and the build fails. If you rename the repository, change its name in `404.html` and `netlify.toml` too.
+
+The security headers in `netlify.toml` apply on Netlify only.
+
 ## Project structure
 
 ```text
