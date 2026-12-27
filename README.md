@@ -135,7 +135,7 @@ static/
     components/                   Parts shared by several pages
     pages/                        One script per page
   fonts/                          Source Sans 3 and its license
-  img/                            Browser tab icon, and the picture on the sign-in pages
+  img/                            Browser tab icon
 ```
 
 ## Change the basics

@@ -27,23 +27,41 @@
   }
 
   /*
-   * Earlier versions filled a new browser with a sample shop of 47 products in 8
-   * categories. A copy that nobody has added to or changed is replaced with an
-   * empty inventory. Entries made by a person carry that person's email address.
+   * Earlier versions filled a new browser with a sample shop. What is left of it is
+   * removed here. Products that a person added or edited stay, with their history,
+   * and so does every category that a person added, renamed or still uses.
    */
-  function isUntouchedSample({ sequences, categories, products, movements }) {
-    return (
-      sequences.category === 8 &&
-      categories.length === 8 &&
-      sequences.product === 47 &&
-      products.length === 47 &&
-      products.every(function (product, i) {
-        const barcode = '20' + String(4100 + i * 7).padStart(10, '0');
-        const edited = Math.abs(Date.parse(product.updated_at) - Date.parse(product.created_at)) > 3600000;
-        return product.barcode.startsWith(barcode) && !edited;
-      }) &&
-      !movements.some((movement) => movement.created_by.includes('@'))
+  const SAMPLE_CATEGORIES = {
+    ADH: 'Adhesives & Sealants',
+    ELE: 'Electrical',
+    FAS: 'Fasteners & Fixings',
+    HND: 'Hand Tools',
+    PNT: 'Paint & Decorating',
+    PLB: 'Plumbing',
+    PTA: 'Power Tool Accessories',
+    SAF: 'Safety & Workwear'
+  };
+
+  /* The 47 sample products had numbered barcodes that no real product has. */
+  function isSampleProduct(product) {
+    const barcode = '20' + String(4100 + (product.id - 1) * 7).padStart(10, '0');
+    const edited = Math.abs(Date.parse(product.updated_at) - Date.parse(product.created_at)) > 3600000;
+    return product.id <= 47 && product.barcode.startsWith(barcode) && !edited;
+  }
+
+  function removeSample(database) {
+    const sample = new Set(database.products.filter(isSampleProduct).map((product) => product.id));
+    if (!sample.size) return database;
+
+    database.products = database.products.filter((product) => !sample.has(product.id));
+    database.movements = database.movements.filter((movement) => !sample.has(movement.product));
+    const used = new Set(database.products.map((product) => product.category));
+    database.categories = database.categories.filter(
+      (category) => used.has(category.id) || SAMPLE_CATEGORIES[category.code] !== category.name
     );
+    if (!database.products.length && !database.categories.length) return startEmpty();
+    save(database);
+    return database;
   }
 
   function startEmpty() {
@@ -81,7 +99,7 @@
     if (!database || database.schema !== SCHEMA) {
       throw new StorageError('The inventory data saved in this browser cannot be read.');
     }
-    return isUntouchedSample(database) ? startEmpty() : database;
+    return removeSample(database);
   }
 
   IMS.StorageError = StorageError;

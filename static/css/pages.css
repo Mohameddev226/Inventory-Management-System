@@ -17,8 +17,7 @@
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
-  overflow: hidden;
-  padding: 32px 0 0 48px;
+  padding: 32px 48px;
   background: var(--navy);
   color: var(--navy-text);
 }
@@ -34,7 +33,7 @@
 
 .auth-pitch {
   max-width: 430px;
-  margin: clamp(28px, 8vh, 80px) 48px clamp(24px, 6vh, 48px) 0;
+  margin-block: auto;
 }
 
 .auth-headline {
@@ -43,16 +42,6 @@
   font-size: 25px;
   font-weight: 600;
   line-height: 1.28;
-}
-
-/* A real view of the product list. It runs off the right and bottom edges. */
-.auth-preview {
-  flex: none;
-  width: 860px;
-  max-width: none;
-  height: auto;
-  border: 1px solid var(--navy-line);
-  border-radius: var(--radius) 0 0 0;
 }
 
 .auth-main {
@@ -140,8 +129,7 @@
     padding: 12px 20px;
   }
 
-  .auth-pitch,
-  .auth-preview {
+  .auth-pitch {
     display: none;
   }
 
