@@ -67,15 +67,17 @@
 }
 
 .auth-box h1 {
+  margin-bottom: 24px;
   font-size: 26px;
 }
 
-.auth-intro {
-  margin: 4px 0 24px;
+.auth-switch {
+  margin-top: 20px;
   color: var(--muted);
+  text-align: center;
 }
 
-.auth-intro a {
+.auth-switch a {
   font-weight: 600;
 }
 
@@ -122,7 +124,7 @@
 }
 
 .auth-note {
-  margin-top: 24px;
+  margin-top: 20px;
   color: var(--muted);
   font-size: 14px;
 }
